@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطوة - تطبيق دعم وتأهيل أطفال التوحد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- شاشة البداية -->
+        <div id="startScreen" class="start-screen">
+            <div class="logo-container">
+                <h1 class="app-logo">خطوة</h1>
+                <p class="app-subtitle">كل خطوة صغيرة تعتبر إنجاز</p>
+                <p class="app-subtitle">تطبيق دعم وتأهيل أطفال التوحد</p>
+            </div>
+            
+            <div class="login-container">
+                <h2 class="login-title">تسجيل الدخول</h2>
+                
+                <div class="user-type-selector">
+                    <div class="user-type-btn active" data-user="parent">
+                        <i class="fas fa-user-friends user-icon"></i>
+                        <span class="user-name">ولي الأمر</span>
+                    </div>
+                    <div class="user-type-btn" data-user="specialist">
+                        <i class="fas fa-user-md user-icon"></i>
+                        <span class="user-name">الأخصائي</span>
+                    </div>
+                    <div class="user-type-btn" data-user="child">
+                        <i class="fas fa-child user-icon"></i>
+                        <span class="user-name">الطفل</span>
+                    </div>
+                </div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="input-group">
+                        <input type="text" class="login-input" id="nameInput" placeholder="اسم المستخدم" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="email" class="login-input" id="emailInput" placeholder="البريد الإلكتروني" required>
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" class="login-input" id="passwordInput" placeholder="كلمة المرور" required>
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">دخول إلى التطبيق</button>
+                </form>
+                
+                <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                    تم التطوير والتصميم بواسطة: رغد الزوبيك
+                </p>
+            </div>
+        </div>
+        
+        <!-- الواجهة الرئيسية (ستظهر بعد التسجيل) -->
+        <div id="mainApp" class="hidden">
+            <!-- الهيدر -->
+            <header class="main-header">
+                <div class="header-left">
+                    <div class="header-logo">خطوة</div>
+                    <div class="app-motto">كل خطوة صغيرة تعتبر إنجاز</div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="userAvatar">و</div>
+                        <div class="user-info">
+                            <div class="user-name" id="userName">ولي الأمر</div>
+                            <div class="user-type" id="userType">ولي أمر الطفل</div>
+                        </div>
+                    </div>
+                    
+                    <div class="points-display-mini">
+                        <i class="fas fa-star" style="color: #F4D03F;"></i>
+                        <span id="userPoints">150</span> نقطة
+                    </div>
+                    
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- المحتوى الرئيسي -->
+            <main class="main-content">
+                <!-- شاشة الطفل -->
+                <div id="childDashboard" class="fade-in">
+                    <div class="page-header">
+                        <h2 class="page-title">مرحباً يا بطل! 👋</h2>
+                        <div class="points-display-mini">
+                            <i class="fas fa-star" style="color: #F4D03F; font-size: 1.5rem;"></i>
+                            <span style="font-size: 1.5rem; font-weight: bold;">150</span> نقطة
+                        </div>
+                    </div>
+                    
+                    <!-- روتين اليوم -->
+                    <div class="routine-container" id="dailyRoutine">
+                        <h2 style="margin-bottom: 20px; color: var(--dark);">روتين يومي - اضغط على الدائرة</h2>
+                        
+                        <div class="routine-item" data-task="wakeup">
+                            <div class="routine-icon"><i class="fas fa-bed"></i></div>
+                            <div class="routine-content">
+                                <h3 class="routine-title">الاستيقاظ من النوم</h3>
+                                <p class="routine-desc">انهض من سريرك وافتح ستائر النافذة</p>
+                                <div class="routine-time">⏰ 7:00 صباحاً</div>
+                            </div>
+                            <div class="routine-choice">
+                                <button class="routine-toggle" data-task="wakeup"><i class="fas fa-check"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-item" data-task="teeth">
+                            <div class="routine-icon"><i class="fas fa-tooth"></i></div>
+                            <div class="routine-content">
+                                <h3 class="routine-title">تنظيف الأسنان</h3>
+                                <p class="routine-desc">اغسل أسنانك بالفرشاة والمعجون</p>
+                                <div class="routine-time">⏰ 7:15 صباحاً</div>
+                            </div>
+                            <div class="routine-choice">
+                                <button class="routine-toggle" data-task="teeth"><i class="fas fa-check"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-item" data-task="breakfast">
+                            <div class="routine-icon"><i class="fas fa-utensils"></i></div>
+                            <div class="routine-content">
+                                <h3 class="routine-title">تناول الإفطار</h3>
+                                <p class="routine-desc">كل طعامك الصحي لتمنحك الطاقة</p>
+                                <div class="routine-time">⏰ 7:30 صباحاً</div>
+                            </div>
+                            <div class="routine-choice">
+                                <button class="routine-toggle" data-task="breakfast"><i class="fas fa-check"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-item" data-task="play">
+                            <div class="routine-icon"><i class="fas fa-gamepad"></i></div>
+                            <div class="routine-content">
+                                <h3 class="routine-title">وقت اللعب</h3>
+                                <p class="routine-desc">العب لعبتك المفضلة لمدة 30 دقيقة</p>
+                                <div class="routine-time">⏰ 4:00 مساءً</div>
+                            </div>
+                            <div class="routine-choice">
+                                <button class="routine-toggle" data-task="play"><i class="fas fa-check"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-item" data-task="sleep">
+                            <div class="routine-icon"><i class="fas fa-moon"></i></div>
+                            <div class="routine-content">
+                                <h3 class="routine-title">وقت النوم</h3>
+                                <p class="routine-desc">استعد للنوم واذهب إلى سريرك</p>
+                                <div class="routine-time">⏰ 8:30 مساءً</div>
+                            </div>
+                            <div class="routine-choice">
+                                <button class="routine-toggle" data-task="sleep"><i class="fas fa-check"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- بطاقات القائمة الرئيسية للطفل -->
+                    <div class="dashboard-grid" style="margin-top: 40px;">
+                        <div class="dashboard-card" data-page="stories">
+                            <div class="card-icon" style="background-color: #5DADE2;"><i class="fas fa-book-open"></i></div>
+                            <h3 class="card-title">قصص تفاعلية</h3>
+                            <p class="card-desc">قصص مصورة مع صوت وصور حقيقية</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="exercises">
+                            <div class="card-icon" style="background-color: #48C9B0;"><i class="fas fa-pencil-alt"></i></div>
+                            <h3 class="card-title">تمارين تعليمية</h3>
+                            <p class="card-desc">تعلم الحروف والأرقام والألوان</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="games">
+                            <div class="card-icon" style="background-color: #F4D03F;"><i class="fas fa-gamepad"></i></div>
+                            <h3 class="card-title">ألعاب تدريبية</h3>
+                            <p class="card-desc">ألعاب تعليمية حقيقية</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="visualLearning">
+                            <div class="card-icon" style="background-color: #BB8FCE;"><i class="fas fa-eye"></i></div>
+                            <h3 class="card-title">تعليم بصري</h3>
+                            <p class="card-desc">كيفية التصرف في مواقف مختلفة</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="prayer">
+                            <div class="card-icon" style="background-color: #52BE80;"><i class="fas fa-hands-praying"></i></div>
+                            <h3 class="card-title">تعليم الصلاة</h3>
+                            <p class="card-desc">تعلم خطوات الصلاة بشكل بسيط</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="imagesLibrary">
+                            <div class="card-icon" style="background-color: #F5B041;"><i class="fas fa-images"></i></div>
+                            <h3 class="card-title">مكتبة الصور</h3>
+                            <p class="card-desc">صور للتعبير عن الاحتياجات</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="voiceRecording">
+                            <div class="card-icon" style="background-color: #EC7063;"><i class="fas fa-microphone"></i></div>
+                            <h3 class="card-title">التسجيل الصوتي</h3>
+                            <p class="card-desc">سجل صوتك وتعلم نطق الكلمات</p>
+                        </div>
+                        
+                        <div class="dashboard-card" data-page="rewards">
+                            <div class="card-icon" style="background-color: #AF7AC5;"><i class="fas fa-gift"></i></div>
+                            <h3 class="card-title">جوائز ونقاط</h3>
+                            <p class="card-desc">شاهد النقاط التي حصلت عليها</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مكتبة القصص -->
+                <div id="storiesPage" class="hidden">
+                    <div class="page-header">
+                        <h2 class="page-title">القصص التفاعلية</h2>
+                        <button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button>
+                    </div>
+                    <div class="content-grid" id="storiesGrid"></div>
+                </div>
+                
+                <!-- صفحة عرض القصة -->
+                <div id="storyDisplayPage" class="hidden">
+                    <div class="page-header">
+                        <h2 class="page-title" id="storyDisplayTitle">القصة</h2>
+                        <button class="back-btn" data-back="storiesPage"><i class="fas fa-arrow-right"></i> العودة للقصص</button>
+                    </div>
+                    <div class="story-display">
+                        <div class="story-display-image" id="storyDisplayImage"></div>
+                        <h3 class="story-display-title" id="storyTitle"></h3>
+                        <div class="story-content-full" id="storyContent"></div>
+                        <div id="storyParagraphs" style="display: none;"></div>
+                        <div class="story-controls">
+                            <button class="read-btn" id="readStoryBtn"><i class="fas fa-book-reader"></i> اقرأ القصة فقرة فقرة</button>
+                            <button class="read-btn" id="readFullStoryBtn" style="background-color: var(--primary);"><i class="fas fa-book-open"></i> اقرأ القصة كاملة</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- التمارين التعليمية -->
+                <div id="exercisesPage" class="hidden">
+                    <div class="page-header">
+                        <h2 class="page-title">التمارين التعليمية</h2>
+                        <button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button>
+                    </div>
+                    <div class="content-grid" id="exercisesGrid"></div>
+                </div>
+                
+                <!-- صفحات التمارين -->
+                <div id="arabicLettersPage" class="hidden"><div class="page-header"><h2 class="page-title">الحروف العربية</h2><button class="back-btn" data-back="exercisesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="exercise-display"><div class="letter-header"><h3>تعلم الحروف العربية</h3></div><div class="letter-grid" id="arabicLettersGrid"></div></div></div>
+                
+                <div id="englishLettersPage" class="hidden"><div class="page-header"><h2 class="page-title">الحروف الإنجليزية</h2><button class="back-btn" data-back="exercisesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="exercise-display"><div class="letter-header"><h3>الحروف الإنجليزية مع النطق</h3><div class="speaker-indicator" id="speakerIndicator" style="display: none;"><div class="speaker-pulse"></div><span>جاري النطق...</span></div></div><div class="letter-grid" id="englishLettersGrid"></div></div></div>
+                
+                <div id="numbersPage" class="hidden"><div class="page-header"><h2 class="page-title">تعلم الأرقام</h2><button class="back-btn" data-back="exercisesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="exercise-display"><h3 style="text-align:center;margin-bottom:20px;">الأرقام من 1 إلى 20</h3><div class="number-grid" id="numbersGrid"></div></div></div>
+                
+                <div id="colorsPage" class="hidden"><div class="page-header"><h2 class="page-title">تعلم الألوان</h2><button class="back-btn" data-back="exercisesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="exercise-display"><h3 style="text-align:center;margin-bottom:20px;">الألوان الأساسية</h3><div class="color-grid" id="colorsGrid"></div></div></div>
+                
+                <!-- الألعاب التدريبية -->
+                <div id="gamesPage" class="hidden">
+                    <div class="page-header"><h2 class="page-title">الألعاب التدريبية</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div>
+                    <div class="content-grid" id="gamesGrid"></div>
+                </div>
+                
+                <!-- صفحات الألعاب -->
+                <div id="puzzleGamePage" class="hidden"><div class="page-header"><h2 class="page-title">لعبة تركيب الصور</h2><button class="back-btn" data-back="gamesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="game-screen"><h3 style="margin-bottom:20px;">قم بترتيب القطع لتكوين الصورة</h3><div class="puzzle-container" id="puzzleContainer"></div><div style="margin-top:30px;text-align:center;"><button class="exercise-btn" id="shufflePuzzleBtn"><i class="fas fa-random"></i> خلط القطع</button><button class="exercise-btn" id="checkPuzzleBtn" style="margin-right:10px;"><i class="fas fa-check"></i> التحقق من الحل</button></div><div id="puzzleMessage" style="margin-top:20px;font-weight:bold;text-align:center;"></div></div></div>
+                
+                <div id="memoryGamePage" class="hidden"><div class="page-header"><h2 class="page-title">لعبة الذاكرة</h2><button class="back-btn" data-back="gamesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="game-screen"><h3 style="margin-bottom:20px;">ابحث عن الأزواج المتطابقة</h3><div class="memory-container" id="memoryContainer"></div><div style="margin-top:30px;text-align:center;"><div style="margin-bottom:10px;"><strong>الأزواج المتبقية: </strong><span id="pairsLeft">6</span></div><button class="exercise-btn" id="restartMemoryBtn"><i class="fas fa-redo"></i> إعادة اللعبة</button></div></div></div>
+                
+                <div id="shapesGamePage" class="hidden"><div class="page-header"><h2 class="page-title">لعبة الأشكال</h2><button class="back-btn" data-back="gamesPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="game-screen"><h3 style="margin-bottom:20px;">اسحب الأشكال إلى أماكنها الصحيحة</h3><div class="shapes-container" id="shapesContainer"><div class="shape-slots"><div class="shape-slot" data-shape="circle"><span>دائرة</span></div><div class="shape-slot" data-shape="triangle"><span>مثلث</span></div><div class="shape-slot" data-shape="square"><span>مربع</span></div><div class="shape-slot" data-shape="rectangle"><span>مستطيل</span></div></div><div class="shape-pieces" id="shapePieces"></div></div><div style="margin-top:30px;text-align:center;"><div style="margin-bottom:10px;"><strong>الأشكال المتبقية: </strong><span id="shapesLeft">4</span></div><button class="exercise-btn" id="resetShapesBtn"><i class="fas fa-sync-alt"></i> إعادة الترتيب</button><button class="replay-btn" id="replayShapesGameBtn" style="margin-top:10px;"><i class="fas fa-redo"></i> العب مرة أخرى</button></div><div id="shapesMessage" style="margin-top:20px;font-weight:bold;text-align:center;"></div></div></div>
+                
+                <!-- التعليم البصري -->
+                <div id="visualLearningPage" class="hidden">
+                    <div class="page-header"><h2 class="page-title">التعليم البصري</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div>
+                    <div class="images-grid" id="visualLearningGrid"></div>
+                </div>
+                
+                <div id="visualGuidePage" class="hidden"><div class="page-header"><h2 class="page-title" id="visualGuideTitle"></h2><button class="back-btn" data-back="visualLearningPage"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="visual-guide" id="visualGuideContent"></div></div>
+                
+                <!-- تعليم الصلاة -->
+                <div id="prayerPage" class="hidden"><div class="page-header"><h2 class="page-title">تعلم الصلاة</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="prayer-card" id="prayerContent"></div></div>
+                
+                <!-- مكتبة الصور -->
+                <div id="imagesLibraryPage" class="hidden"><div class="page-header"><h2 class="page-title">مكتبة الصور للتعبير عن الاحتياجات</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="images-grid" id="imagesLibraryGrid"></div></div>
+                
+                <!-- التسجيل الصوتي -->
+                <div id="voiceRecordingPage" class="hidden"><div class="page-header"><h2 class="page-title">التسجيل الصوتي</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="voice-record"><h3 class="voice-title">سجل صوتك وأنت تنطق الكلمات</h3><p>انقر على الزر الأحمر للتسجيل، وانقر مرة أخرى للتوقف</p><button class="voice-btn" id="recordBtn"><i class="fas fa-microphone"></i></button><div id="recordingStatus" style="margin:20px 0;font-weight:bold;">جاهز للتسجيل</div><div class="voice-words" id="voiceWordsContainer"></div></div></div>
+                
+                <!-- نظام المكافآت -->
+                <div id="rewardsPage" class="hidden"><div class="page-header"><h2 class="page-title">النقاط والجوائز</h2><button class="back-btn" data-back="childDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div class="rewards-container"><div class="points-display" id="totalPointsDisplay">150</div><div class="points-label">النقاط التي جمعتها!</div><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:50%;"></div></div><p id="progressText">أنت في منتصف الطريق لجائزة جديدة!</p><h3 style="margin:30px 0 20px;">الجوائز المتاحة</h3><div class="rewards-grid" id="rewardsGrid"></div></div></div>
+                
+                <!-- شاشة ولي الأمر -->
+                <div id="parentDashboard" class="parent-dashboard hidden">
+                    <div class="page-header"><h2 class="page-title">لوحة تحكم ولي الأمر</h2><div style="display:flex;align-items:center;gap:20px;"><div class="user-profile"><div class="user-avatar" id="parentUserAvatar">و</div><div class="user-info"><div class="user-name" id="parentUserName">ولي الأمر</div><div class="user-type">ولي أمر الطفل</div></div></div></div></div>
+                    <div class="dashboard-grid" id="parentDashboardGrid"></div>
+                </div>
+                
+                <!-- صفحات ولي الأمر -->
+                <div id="childProgressReportPage" class="hidden"><div class="page-header"><h2 class="page-title">تقرير تقدم الطفل</h2><button class="back-btn" data-back="parentDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="progressReportContent"></div></div>
+                <div id="behaviorTrackingPage" class="hidden"><div class="page-header"><h2 class="page-title">تتبع السلوك</h2><button class="back-btn" data-back="parentDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="behaviorTrackingContent"></div></div>
+                <div id="activitySuggestionsPage" class="hidden"><div class="page-header"><h2 class="page-title">تقديم الأنشطة</h2><button class="back-btn" data-back="parentDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="activitySuggestionsContent"></div></div>
+                
+                <!-- شاشة الأخصائي -->
+                <div id="specialistDashboard" class="specialist-dashboard hidden">
+                    <div class="page-header"><h2 class="page-title">لوحة تحكم الأخصائي</h2><div style="display:flex;align-items:center;gap:20px;"><div class="user-profile"><div class="user-avatar">أ</div><div class="user-info"><div class="user-name" id="specialistUserName">الأخصائية سارة</div><div class="user-type">أخصائية التوحد</div></div></div></div></div>
+                    <div class="specialist-grid" id="specialistDashboardGrid"></div>
+                </div>
+                
+                <!-- صفحات الأخصائي -->
+                <div id="monthlyEvaluationsPage" class="hidden"><div class="page-header"><h2 class="page-title">التقييمات الشهرية</h2><button class="back-btn" data-back="specialistDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="monthlyEvaluationsContent"></div></div>
+                <div id="treatmentPlansPage" class="hidden"><div class="page-header"><h2 class="page-title">الخطط العلاجية</h2><button class="back-btn" data-back="specialistDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="treatmentPlansContent"></div></div>
+                <div id="progressReportsPage" class="hidden"><div class="page-header"><h2 class="page-title">تقارير التقدم</h2><button class="back-btn" data-back="specialistDashboard"><i class="fas fa-arrow-right"></i> العودة</button></div><div id="progressReportsContent"></div></div>
+                
+                <!-- النوافذ المنبثقة -->
+                <div id="reportModal" class="hidden report-modal"><div class="report-content"><div class="page-header"><h2 class="page-title" id="reportTitle">تقرير تقدم الطالب</h2><button class="back-btn" id="closeReportBtn"><i class="fas fa-times"></i> إغلاق</button></div><div id="reportContent"></div></div></div>
+                
+                <div id="planDetailsModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000;"><div class="specialist-form" style="max-width:600px;max-height:80vh;overflow-y:auto;"><h3 style="margin-bottom:20px;" id="planDetailsTitle">تفاصيل الخطة العلاجية</h3><div style="margin-bottom:15px;"><strong>رمز الطفل:</strong> <span id="planDetailsChild">ط-١</span></div><div style="margin-bottom:15px;"><strong>نوع الخطة:</strong> <span id="planDetailsType">تطوير المهارات اللغوية</span></div><div style="margin-bottom:15px;"><strong>المدة:</strong> <span id="planDetailsDuration">يناير 2026 - مارس 2026</span></div><div style="margin-bottom:15px;"><strong>الحالة:</strong> <span id="planDetailsStatus" style="background-color:#52BE80;color:white;padding:3px 10px;border-radius:20px;font-size:0.8rem;">نشط</span></div><div style="margin-bottom:15px;"><strong>الأهداف:</strong><div style="background-color:var(--light);padding:10px;border-radius:10px;margin-top:5px;" id="planDetailsGoals"></div></div><div style="margin-bottom:15px;"><strong>الأنشطة:</strong><div style="background-color:var(--light);padding:10px;border-radius:10px;margin-top:5px;" id="planDetailsActivities"></div></div><div style="display:flex;gap:10px;margin-top:20px;"><button class="exercise-btn" id="closePlanDetailsBtn" style="flex:1;"><i class="fas fa-times"></i> إغلاق</button><button class="exercise-btn" id="editPlanModalBtn" style="flex:1;background-color:var(--warning);"><i class="fas fa-edit"></i> تعديل</button></div></div></div>
+                
+                <div id="editPlanModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1001;"><div class="specialist-form" style="max-width:600px;max-height:80vh;overflow-y:auto;"><h3 style="margin-bottom:20px;" id="editPlanTitle">تعديل الخطة العلاجية</h3><div class="form-group"><label class="form-label">رمز الطفل</label><input type="text" class="form-input" id="editPlanChildCode" value="ط-١" readonly></div><div class="form-group"><label class="form-label">نوع الخطة</label><select class="form-input" id="editPlanType"><option value="لغوية">تطوير المهارات اللغوية</option><option value="اجتماعية">تحسين التواصل الاجتماعي</option><option value="حركية">تطوير المهارات الحركية</option><option value="إدراكية">تنمية المهارات الإدراكية</option></select></div><div class="form-row"><div class="form-group"><label class="form-label">تاريخ البدء</label><input type="date" class="form-input" id="editPlanStartDate" value="2026-01-01"></div><div class="form-group"><label class="form-label">تاريخ الانتهاء</label><input type="date" class="form-input" id="editPlanEndDate" value="2026-03-31"></div></div><div class="form-group"><label class="form-label">الحالة</label><select class="form-input" id="editPlanStatus"><option value="نشط">نشط</option><option value="مكتمل">مكتمل</option><option value="معلق">معلق</option></select></div><div class="form-group"><label class="form-label">أهداف الخطة</label><textarea class="form-input" id="editPlanGoals" rows="3"></textarea></div><div class="form-group"><label class="form-label">الأنشطة</label><textarea class="form-input" id="editPlanActivities" rows="3"></textarea></div><div style="display:flex;gap:10px;margin-top:20px;"><button class="exercise-btn" id="cancelEditPlanBtn" style="flex:1;"><i class="fas fa-times"></i> إلغاء</button><button class="exercise-btn" id="saveEditPlanBtn" style="flex:1;background-color:var(--success);"><i class="fas fa-save"></i> حفظ التعديلات</button></div></div></div>
+            </main>
+            
+            <!-- التذييل -->
+            <footer class="footer">
+                <div class="footer-logo">خطوة</div>
+                <p class="footer-subtitle">كل خطوة صغيرة تعتبر إنجاز</p>
+                <p>تطبيق دعم وتأهيل أطفال التوحد</p>
+                <p class="footer-credit">تم التطوير والتصميم بواسطة: رغد الزوبيك</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
